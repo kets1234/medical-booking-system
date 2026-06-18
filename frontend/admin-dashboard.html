@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="admin">
+  <header class="site-header admin-topbar">
+    <a class="brand" href="admin-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions admin-nav">
+      <a class="button button-secondary" href="doctors.html">Doctors</a>
+      <a class="button button-secondary" href="schedules.html">Schedules</a>
+      <a class="button button-secondary" href="appointments.html">Appointments</a>
+      <a class="button button-secondary" href="patients.html">Patients</a>
+      <a class="button button-secondary nav-badge-link" href="notifications.html">
+        Notifications <span class="nav-badge" data-notification-count>0</span>
+      </a>
+      <a class="button button-secondary" href="reports.html">Reports</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="admin-dashboard-shell">
+    <section class="admin-hero">
+      <div>
+        <span class="eyebrow">Admin portal</span>
+        <h1>Welcome, <span data-user-name>System Admin</span></h1>
+        <p>Here's what's happening in your clinic today.</p>
+      </div>
+      <div class="admin-toolbar">
+        <div class="export-date-range" aria-label="Report date range">
+          <label>
+            Start
+            <input type="date" data-export-start>
+          </label>
+          <label>
+            End
+            <input type="date" data-export-end>
+          </label>
+        </div>
+        <button class="button button-secondary" type="button" data-export-report>Export Excel</button>
+      </div>
+    </section>
+
+    <section class="admin-kpi-grid" aria-label="Clinic KPI summary">
+      <article class="admin-kpi-card kpi-blue">
+        <span class="kpi-icon">A</span>
+        <div>
+          <p>Total Appointments</p>
+          <strong data-total-appointments>0</strong>
+          <small data-total-copy>From database</small>
+        </div>
+      </article>
+      <article class="admin-kpi-card kpi-yellow">
+        <span class="kpi-icon">P</span>
+        <div>
+          <p>Pending</p>
+          <strong data-pending-appointments>0</strong>
+          <small>Awaiting action</small>
+        </div>
+      </article>
+      <article class="admin-kpi-card kpi-green">
+        <span class="kpi-icon">C</span>
+        <div>
+          <p>Confirmed</p>
+          <strong data-confirmed-appointments>0</strong>
+          <small>Ready for visit</small>
+        </div>
+      </article>
+      <article class="admin-kpi-card kpi-purple">
+        <span class="kpi-icon">D</span>
+        <div>
+          <p>Completed</p>
+          <strong data-completed-appointments>0</strong>
+          <small>Closed visits</small>
+        </div>
+      </article>
+      <article class="admin-kpi-card kpi-red">
+        <span class="kpi-icon">X</span>
+        <div>
+          <p>Cancelled</p>
+          <strong data-cancelled-appointments>0</strong>
+          <small>Cancelled visits</small>
+        </div>
+      </article>
+      <article class="admin-kpi-card kpi-cyan">
+        <span class="kpi-icon">PT</span>
+        <div>
+          <p>Total Patients</p>
+          <strong data-total-patients>0</strong>
+          <small>Registered patients</small>
+        </div>
+      </article>
+      <article class="admin-kpi-card kpi-blue">
+        <span class="kpi-icon">DR</span>
+        <div>
+          <p>Total Doctors</p>
+          <strong data-total-doctors>0</strong>
+          <small>Doctor accounts</small>
+        </div>
+      </article>
+    </section>
+
+    <section class="admin-main-grid">
+      <article class="admin-panel chart-panel">
+        <div class="panel-title-row">
+          <h2>Appointments Overview</h2>
+          <span data-chart-range>This Week</span>
+        </div>
+        <div class="line-legend">
+          <span class="legend-blue">Total</span>
+          <span class="legend-green">Confirmed</span>
+          <span class="legend-purple">Completed</span>
+          <span class="legend-red">Cancelled</span>
+        </div>
+        <div class="line-chart" data-line-chart></div>
+      </article>
+
+      <article class="admin-panel status-panel">
+        <h2>Appointments by Status</h2>
+        <div class="status-content">
+          <div class="donut" data-donut>
+            <span data-donut-total>0</span>
+            <small>Total</small>
+          </div>
+          <div class="status-list" data-status-list></div>
+        </div>
+      </article>
+
+      <article class="admin-panel">
+        <div class="panel-title-row">
+          <h2>Upcoming Appointments</h2>
+          <a href="appointments.html">View all</a>
+        </div>
+        <div class="stack-list" data-upcoming-list></div>
+      </article>
+    </section>
+
+    <section class="admin-bottom-grid">
+      <article class="admin-panel">
+        <div class="panel-title-row">
+          <h2>Top Services</h2>
+          <a href="reports.html">View report</a>
+        </div>
+        <div class="service-list" data-service-list></div>
+      </article>
+
+      <article class="admin-panel">
+        <div class="panel-title-row">
+          <h2>Recent Registrations</h2>
+          <a href="patients.html">View all</a>
+        </div>
+        <div class="stack-list" data-registration-list></div>
+      </article>
+
+      <article class="admin-panel">
+        <div class="panel-title-row">
+          <h2>System Activity</h2>
+          <a href="notifications.html">View all</a>
+        </div>
+        <div class="stack-list" data-activity-list></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

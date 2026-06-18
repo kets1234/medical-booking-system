@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Appointments | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="doctor">
+  <header class="site-header">
+    <a class="brand" href="doctor-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="doctor-dashboard.html">Dashboard</a>
+      <a class="button button-secondary" href="patient-records.html">Records</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Doctor portal</span>
+        <h1>My Appointments</h1>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="message" data-message></div>
+      <div class="profile-box" data-patient-profile></div>
+      <div class="profile-box" data-patient-history></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Patient</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody data-appointments-list>
+            <tr>
+              <td colspan="7">Loading appointments...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/doctor-portal.js"></script>
+</body>
+</html>

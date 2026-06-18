@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="register.html">Register</a>
+    </nav>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-panel">
+      <span class="eyebrow">Secure login</span>
+      <h1>Sign in with the access level assigned to your account.</h1>
+      <p>Patients, doctors, and admins use the same credentials with role-aware routing.</p>
+    </section>
+    <section class="auth-content">
+      <form class="auth-card" data-login-form>
+        <h2>Sign in</h2>
+        <p class="subtext">Select your role before entering credentials.</p>
+
+        <div class="role-tabs" role="tablist" aria-label="Login role">
+          <button class="role-tab is-active" type="button" data-role-tab="patient">Patient</button>
+          <button class="role-tab" type="button" data-role-tab="doctor">Doctor</button>
+          <button class="role-tab" type="button" data-role-tab="admin">Admin</button>
+        </div>
+
+        <input type="hidden" name="role" value="patient">
+        <div class="message" data-message></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="form-row">
+            <a href="forgot-password.html">Forgot password?</a>
+          </div>
+          <button class="button button-primary" type="submit">Sign in</button>
+        </div>
+
+        <p class="auth-footer">New patient? <a href="register.html">Create an account</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="patient">
+  <header class="site-header">
+    <a class="brand" href="patient-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="booking.html">Book</a>
+      <a class="button button-secondary" href="appointment-history.html">History</a>
+      <a class="button button-secondary" href="upload-documents.html">Documents</a>
+      <a class="button button-secondary" href="notifications.html">Notifications</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Patient portal</span>
+        <h1>Welcome, <span data-user-name>Patient</span></h1>
+      </div>
+      <div class="nav-actions">
+        <a class="button button-primary" href="booking.html">Book Appointment</a>
+        <a class="button button-secondary" href="booking.html#doctor">View Doctors</a>
+      </div>
+    </div>
+
+    <section class="dashboard-card welcome-card">
+      <div>
+        <span class="eyebrow">Welcome card</span>
+        <h2>Your care dashboard is ready.</h2>
+        <p>Track appointment status, review recent visits, and book care from one place.</p>
+      </div>
+      <a class="button button-primary" href="booking.html">Quick Book Appointment</a>
+    </section>
+
+    <section class="stat-grid" aria-label="Appointment summary">
+      <article class="stat-card">
+        <span>Upcoming appointment</span>
+        <strong data-upcoming-count>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Total appointments</span>
+        <strong data-total-count>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Completed appointments</span>
+        <strong data-completed-count>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Pending appointments</span>
+        <strong data-pending-count>0</strong>
+      </article>
+    </section>
+
+    <div class="dashboard-layout">
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Recent appointments</h2>
+            <p>Search, filter, and inspect appointment details.</p>
+          </div>
+        </div>
+        <div class="appointment-filters">
+          <div class="field">
+            <label for="appointmentSearch">Search appointment</label>
+            <input id="appointmentSearch" data-appointment-search placeholder="Code, doctor, service">
+          </div>
+          <div class="field">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter" data-status-filter>
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="rescheduled">Rescheduled</option>
+              <option value="no_show">No-show</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dateFilter">Date</label>
+            <input id="dateFilter" data-date-filter type="date">
+          </div>
+          <button class="button button-secondary" type="button" data-clear-appointment-filters>Clear</button>
+        </div>
+        <div class="profile-box" data-appointment-details></div>
+        <div class="table-wrap">
+          <table class="data-table compact-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody data-recent-appointments>
+              <tr>
+                <td colspan="5">Loading appointments...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <button class="button button-secondary button-small" type="button" data-prev-page>Previous</button>
+          <span data-page-info>Page 1</span>
+          <button class="button button-secondary button-small" type="button" data-next-page>Next</button>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Upcoming appointment</h2>
+        <div class="profile-box is-visible" data-upcoming-widget>
+          <p>Loading upcoming appointment...</p>
+        </div>
+        <div class="quick-actions">
+          <a class="button button-primary" href="booking.html">Quick Book Appointment</a>
+          <a class="button button-secondary" href="booking.html#doctor">Quick View Doctors</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="panel doctor-search-panel" id="doctor">
+      <div class="section-heading">
+        <div>
+          <h2>Find doctors</h2>
+          <p>Search by doctor name or specialization.</p>
+        </div>
+        <button class="button button-secondary" type="button" data-clear-doctor-search>Clear search</button>
+      </div>
+      <div class="field doctor-search-field">
+        <label for="doctorSearch">Search doctors</label>
+        <input id="doctorSearch" data-doctor-search placeholder="Type a doctor name or specialization">
+      </div>
+      <div class="doctor-results" data-doctor-results>
+        <p>Loading doctors...</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" data-cancel-modal aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+      <h2 id="cancelModalTitle">Cancel appointment</h2>
+      <p data-cancel-summary>Select a reason before confirming cancellation.</p>
+      <div class="field">
+        <label for="cancelReason">Cancel reason</label>
+        <input id="cancelReason" data-cancel-reason placeholder="Reason for cancellation">
+      </div>
+      <div class="form-row">
+        <button class="button button-danger" type="button" data-confirm-cancel>Confirm cancel</button>
+        <button class="button button-secondary" type="button" data-close-cancel-modal>Keep appointment</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" data-reschedule-modal aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rescheduleModalTitle">
+      <h2 id="rescheduleModalTitle">Reschedule appointment</h2>
+      <p data-reschedule-summary>Select a new date and available time slot.</p>
+      <div class="field">
+        <label for="rescheduleDate">New date</label>
+        <input id="rescheduleDate" data-reschedule-date type="date">
+      </div>
+      <div class="field">
+        <label for="rescheduleSlot">New time slot</label>
+        <select id="rescheduleSlot" data-reschedule-slot disabled>
+          <option value="">Select a date first</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <button class="button button-primary" type="button" data-confirm-reschedule>Save reschedule</button>
+        <button class="button button-secondary" type="button" data-close-reschedule-modal>Keep current time</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/patient-dashboard.js"></script>
+</body>
+</html>

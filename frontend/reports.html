@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="admin">
+  <header class="site-header">
+    <a class="brand" href="admin-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="admin-dashboard.html">Dashboard</a>
+      <a class="button button-secondary" href="appointments.html">Appointments</a>
+      <a class="button button-secondary" href="patients.html">Patients</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Admin analytics</span>
+        <h1>Reports</h1>
+      </div>
+      <button class="button button-secondary" type="button" data-refresh-reports>Refresh</button>
+    </div>
+
+    <section class="stat-grid" aria-label="Appointment reports">
+      <article class="stat-card">
+        <span>Total appointments</span>
+        <strong data-total-appointments>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Today’s appointments</span>
+        <strong data-today-appointments>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Completed appointments</span>
+        <strong data-completed-appointments>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Cancelled appointments</span>
+        <strong data-cancelled-appointments>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>No-show report</span>
+        <strong data-no-show-appointments>0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Doctor performance report</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Specialization</th>
+              <th>Total</th>
+              <th>Completed</th>
+              <th>Cancelled</th>
+              <th>No-show</th>
+              <th>Completion rate</th>
+            </tr>
+          </thead>
+          <tbody data-doctor-performance>
+            <tr>
+              <td colspan="7">Loading report...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

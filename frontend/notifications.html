@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="patient,doctor,admin">
+  <header class="site-header">
+    <a class="brand" href="index.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="index.html" data-dashboard-link>Dashboard</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Notification center</span>
+        <h1>Notifications</h1>
+      </div>
+      <button class="button button-secondary" type="button" data-run-reminders>Run reminders</button>
+    </div>
+
+    <section class="panel">
+      <div class="message" data-message></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Title</th>
+              <th>Message</th>
+              <th>Channels</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody data-notification-list>
+            <tr>
+              <td colspan="6">Loading notifications...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

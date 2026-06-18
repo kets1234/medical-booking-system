@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule Management | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="admin">
+  <header class="site-header">
+    <a class="brand" href="admin-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="admin-dashboard.html">Dashboard</a>
+      <a class="button button-secondary" href="doctors.html">Doctors</a>
+      <a class="button button-secondary" href="appointments.html">Appointments</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Admin portal</span>
+        <h1>Schedule Management</h1>
+      </div>
+    </div>
+
+    <div class="page-grid">
+      <section class="panel">
+        <h2 data-form-title>Set schedule</h2>
+        <div class="message" data-message></div>
+        <form class="form-grid" data-schedule-form>
+          <input type="hidden" name="id">
+          <div class="field">
+            <label for="doctor">Doctor</label>
+            <select id="doctor" name="doctor" required>
+              <option value="">Loading doctors...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dayOfWeek">Available day</label>
+            <select id="dayOfWeek" name="dayOfWeek" required>
+              <option value="monday">Monday</option>
+              <option value="tuesday">Tuesday</option>
+              <option value="wednesday">Wednesday</option>
+              <option value="thursday">Thursday</option>
+              <option value="friday">Friday</option>
+              <option value="saturday">Saturday</option>
+              <option value="sunday">Sunday</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="startTime">Start time</label>
+            <input id="startTime" name="startTime" type="time" required>
+          </div>
+          <div class="field">
+            <label for="endTime">End time</label>
+            <input id="endTime" name="endTime" type="time" required>
+          </div>
+          <div class="field">
+            <label for="slotMinutes">Slot minutes</label>
+            <input id="slotMinutes" name="slotMinutes" type="number" min="5" step="5" value="30" required>
+          </div>
+          <div class="field">
+            <label for="isActive">Status</label>
+            <select id="isActive" name="isActive">
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <button class="button button-primary" type="submit">Save schedule</button>
+            <button class="button button-secondary" type="button" data-cancel-edit>Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Schedules</h2>
+        <form class="form-row" data-availability-form>
+          <div class="field">
+            <label for="availabilityDoctor">Doctor</label>
+            <select id="availabilityDoctor" name="doctor" required></select>
+          </div>
+          <div class="field">
+            <label for="availabilityDate">Date</label>
+            <input id="availabilityDate" name="date" type="date" required>
+          </div>
+          <button class="button button-secondary" type="submit">View available slots</button>
+        </form>
+        <div class="profile-box" data-available-box></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Day</th>
+                <th>Time slots</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody data-schedule-list>
+              <tr>
+                <td colspan="5">Loading schedules...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/schedules.js"></script>
+</body>
+</html>

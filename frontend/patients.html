@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="admin">
+  <header class="site-header">
+    <a class="brand" href="admin-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="admin-dashboard.html">Dashboard</a>
+      <a class="button button-secondary" href="appointments.html">Appointments</a>
+      <a class="button button-secondary" href="doctors.html">Doctors</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Admin portal</span>
+        <h1>Manage Patients</h1>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="message" data-message></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody data-patient-list>
+            <tr>
+              <td colspan="5">Loading patients...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/patients.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="patient">
+  <header class="site-header">
+    <a class="brand" href="patient-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="patient-dashboard.html">Dashboard</a>
+      <a class="button button-secondary" href="appointment-history.html">History</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Patient portal</span>
+        <h1>Book Appointment</h1>
+      </div>
+    </div>
+
+    <div class="page-grid">
+      <section class="panel">
+        <h2>Appointment details</h2>
+        <div class="message" data-message></div>
+        <form class="form-grid" data-booking-form>
+          <div class="field">
+            <label for="doctor">Doctor</label>
+            <select id="doctor" name="doctor" required>
+              <option value="">Loading doctors...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Loading services...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="appointmentDate">Date</label>
+            <input id="appointmentDate" name="appointmentDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="schedule">Time slot</label>
+            <select id="schedule" name="schedule" required disabled>
+              <option value="">Select doctor and date first</option>
+            </select>
+            <input name="startTime" type="hidden">
+          </div>
+          <div class="field">
+            <label for="reason">Reason for visit</label>
+            <input id="reason" name="reason" placeholder="Briefly describe your concern">
+          </div>
+          <button class="button button-primary" type="submit">Book appointment</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Selected appointment</h2>
+        <div class="profile-box is-visible" data-booking-summary>
+          <p>Select a doctor, service, date, and time slot to prepare your booking.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

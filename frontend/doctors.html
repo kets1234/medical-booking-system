@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Management | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="admin">
+  <header class="site-header">
+    <a class="brand" href="admin-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="admin-dashboard.html">Dashboard</a>
+      <a class="button button-secondary" href="schedules.html">Schedules</a>
+      <a class="button button-secondary" href="appointments.html">Appointments</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Admin portal</span>
+        <h1>Doctor Management</h1>
+      </div>
+    </div>
+
+    <div class="page-grid">
+      <section class="panel">
+        <h2 data-form-title>Add doctor</h2>
+        <div class="message" data-message></div>
+        <form class="form-grid" data-doctor-form>
+          <input type="hidden" name="id">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="6">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="specialization">Specialization</label>
+            <input id="specialization" name="specialization" placeholder="Cardiology, Pediatrics, Dermatology" required>
+          </div>
+          <div class="field">
+            <label for="licenseNumber">License number</label>
+            <input id="licenseNumber" name="licenseNumber" required>
+          </div>
+          <div class="field">
+            <label for="experienceYears">Experience years</label>
+            <input id="experienceYears" name="experienceYears" type="number" min="0" value="0">
+          </div>
+          <div class="field">
+            <label for="consultationFee">Consultation fee</label>
+            <input id="consultationFee" name="consultationFee" type="number" min="0" step="0.01" value="0">
+          </div>
+          <div class="field">
+            <label for="clinicRoom">Clinic room</label>
+            <input id="clinicRoom" name="clinicRoom">
+          </div>
+          <div class="field">
+            <label for="bio">Profile bio</label>
+            <input id="bio" name="bio" placeholder="Short doctor profile">
+          </div>
+          <div class="field">
+            <label for="isAvailable">Availability</label>
+            <select id="isAvailable" name="isAvailable">
+              <option value="true">Available</option>
+              <option value="false">Unavailable</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <button class="button button-primary" type="submit" data-submit-doctor>Save doctor</button>
+            <button class="button button-secondary" type="button" data-cancel-edit>Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Doctor list</h2>
+        <div class="profile-box" data-profile-box></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody data-doctor-list>
+              <tr>
+                <td colspan="5">Loading doctors...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/doctors.js"></script>
+</body>
+</html>

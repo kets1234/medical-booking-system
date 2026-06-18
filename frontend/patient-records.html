@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Records | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="doctor">
+  <header class="site-header">
+    <a class="brand" href="doctor-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="doctor-dashboard.html">Dashboard</a>
+      <a class="button button-secondary" href="doctor-appointments.html">Appointments</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Doctor portal</span>
+        <h1>Patient Records</h1>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="field doctor-search-field">
+        <label for="patientSearch">Search patient</label>
+        <input id="patientSearch" data-patient-search placeholder="Patient name or email">
+      </div>
+      <div class="doctor-results" data-patient-results>
+        <p>Loading patients...</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Patient history</h2>
+      <div class="profile-box is-visible" data-record-history>
+        <p>Select a patient to view history.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/patient-records.js"></script>
+</body>
+</html>

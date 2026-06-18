@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected-page="doctor">
+  <header class="site-header">
+    <a class="brand" href="doctor-dashboard.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="doctor-appointments.html">Appointments</a>
+      <a class="button button-secondary" href="patient-records.html">Records</a>
+      <a class="button button-secondary" href="notifications.html">Notifications</a>
+      <button class="button button-primary" type="button" data-logout>Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-bar">
+      <div>
+        <span class="eyebrow">Doctor portal</span>
+        <h1>Welcome, Dr. <span data-user-name>Doctor</span></h1>
+      </div>
+    </div>
+    <section class="dashboard-card">
+      <h2>Today at a glance</h2>
+      <p>Your doctor session is protected by JWT and role validation.</p>
+    </section>
+
+    <section class="stat-grid" aria-label="Doctor overview">
+      <article class="stat-card">
+        <span>Today’s appointments</span>
+        <strong data-today-count>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Pending</span>
+        <strong data-pending-count>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Confirmed</span>
+        <strong data-confirmed-count>0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Completed</span>
+        <strong data-completed-count>0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Today’s appointments</h2>
+      <div class="table-wrap">
+        <table class="data-table compact-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Patient</th>
+              <th>Service</th>
+              <th>Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody data-today-appointments>
+            <tr>
+              <td colspan="5">Loading appointments...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/doctor-dashboard.js"></script>
+</body>
+</html>

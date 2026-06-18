@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Medical Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Medical Booking</a>
+    <nav class="nav-actions">
+      <a class="button button-secondary" href="login.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-panel">
+      <span class="eyebrow">Patient registration</span>
+      <h1>Create your patient account and start booking care.</h1>
+      <p>Public registration creates patient accounts only. Doctor and admin accounts can be managed by administrators.</p>
+    </section>
+    <section class="auth-content">
+      <form class="auth-card" data-register-form>
+        <h2>Patient registration</h2>
+        <p class="subtext">Use your active email so appointment updates can reach you.</p>
+
+        <div class="message" data-message></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+          </div>
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+          </div>
+          <button class="button button-primary" type="submit">Create patient account</button>
+        </div>
+
+        <p class="auth-footer">Already registered? <a href="login.html">Sign in</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
